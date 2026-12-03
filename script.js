@@ -19,7 +19,21 @@ function getHumanChoice() {
     let humanChoice = prompt("Please enter your choice, you must enter 'rock', 'paper', or 'scissors'");
 
     // Convert into a value the conditional can use
-    let lowercaseWord = humanChoice.split();
-    let firstLetter = lowercaseWord[0].toUpperCase();
-    let newHumanChoice = lowercaseWord.replace(lowercaseWord[0], firstLetter)
+    let firstLetter = humanChoice[0].toUpperCase();
+    let newHumanChoice = humanChoice.replace(humanChoice[0], firstLetter);
+    console.log(newHumanChoice)
+
+    // Check if the human entered rock, paper, scissors
+    if (newHumanChoice === "Rock") {
+        return "Rock";
+    }
+    if (newHumanChoice === "Paper") {
+        return "Paper";
+    }
+    if (newHumanChoice === "Scissors") {
+        return "Scissors";
+    }
 }
+
+let humanSelection = getHumanChoice();
+let computerSelection = getComputerChoice();
