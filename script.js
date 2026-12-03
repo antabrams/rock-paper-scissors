@@ -73,5 +73,17 @@ function playGame() {
             console.log('You lose, scissors beats paper');
             computerScore++;
         }
+        // Check if user entered scissors
+        if (humanChoice === "Scissors" && computerChoice === "Rock") {
+            console.log("You lose, rock beats scissors");
+            computerChoice++;
+        }
+        if (humanChoice === "Scissors" && computerChoice === "Paper") {
+            console.log("You win, scissors beats paper");
+            humanChoice++;
+        }
+        if (humanChoice === "Scissors" && computerChoice === "Scissors") {
+            console.log("Its a tie");
+        }
     }
 }
