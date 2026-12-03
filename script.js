@@ -37,3 +37,29 @@ function getHumanChoice() {
 
 let humanSelection = getHumanChoice();
 let computerSelection = getComputerChoice();
+
+// Starting the game
+playRound(humanSelection, computerSelection);
+
+// Set up the game
+function playGame() {
+    // inttalize scores
+    let humanScore = 0;
+    let computerScore = 0;
+
+    // Plays a round
+    function playRound(humanChoice, computerChoice) {
+        // Check if user entered rock
+        if (humanChoice === "Rock" && computerChoice === "Rock") {
+            console.log("its a tie");
+        }
+        if (humanChoice === "Rock" && computerChoice === "Paper") {
+            console.log("You lose, paper beats rock");
+            computerScore++;
+        }
+        if (humanChoice === "Rock" && computerChoice === "Scissors") {
+            console.log("You win, rock beats scissors");
+            humanScore++;
+        }
+    }
+}
