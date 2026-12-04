@@ -2,15 +2,15 @@
 let choices = 3;
 
 function getComputerChoice() {
-    let computerChoice = Math.random() * choices;
+    let computerChoice = Math.floor(Math.random() * choices);
 
     // Check to see if the computer's choice is rock, paper, or scissors
     if (computerChoice === 1) {
-        return "Rock";
+        return "Rock"
     } else if (computerChoice === 2) {
-        return "Paper";
+        return "Paper"
     } else {
-        return "Scissors";
+        return "Scissors"
     }
 }
 
@@ -21,7 +21,6 @@ function getHumanChoice() {
     // Convert into a value the conditional can use
     let firstLetter = humanChoice[0].toUpperCase();
     let newHumanChoice = humanChoice.replace(humanChoice[0], firstLetter);
-    console.log(newHumanChoice)
 
     // Check if the human entered rock, paper, scissors
     if (newHumanChoice === "Rock") {
@@ -35,15 +34,26 @@ function getHumanChoice() {
     }
 }
 
-let humanSelection = getHumanChoice();
-let computerSelection = getComputerChoice();
+// The variables play different rounds so they aren't all the same
 
-// Starting the game
-playRound(humanSelection, computerSelection);
+let humanSelection1 = getHumanChoice();
+let computerSelection1 = getComputerChoice();
+
+let humanSelection2 = getHumanChoice();
+let computerSelection2 = getComputerChoice();
+
+let humanSelection3 = getHumanChoice();
+let computerSelection3 = getComputerChoice();
+
+let humanSelection4 = getHumanChoice();
+let computerSelection4 = getComputerChoice();
+
+let humanSelection5 = getHumanChoice();
+let computerSelection5 = getComputerChoice();
 
 // Set up the game
 function playGame() {
-    // inttalize scores
+    // initialize scores
     let humanScore = 0;
     let computerScore = 0;
 
@@ -85,5 +95,21 @@ function playGame() {
         if (humanChoice === "Scissors" && computerChoice === "Scissors") {
             console.log("Its a tie");
         }
+
+        if (humanScore > computerScore) {
+            alert(`You win! Your score: ${humanScore}, Computer score: ${computerScore}`);
+        } else {
+            alert(`You lose... Your score: ${humanScore}, Computer Score: ${computerScore}`);
+        }
     }
+    // Starting 5 rounds
+    playRound(humanSelection1, computerSelection1);
+    playRound(humanSelection2, computerSelection2);
+    playRound(humanSelection3, computerSelection3);
+    playRound(humanSelection4, computerSelection4);
+    playRound(humanSelection5, computerSelection5);
 }
+
+
+// Set up the game
+playGame();
