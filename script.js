@@ -34,23 +34,6 @@ function getHumanChoice() {
     }
 }
 
-// The variables play different rounds so they aren't all the same
-
-let humanSelection1 = getHumanChoice();
-let computerSelection1 = getComputerChoice();
-
-let humanSelection2 = getHumanChoice();
-let computerSelection2 = getComputerChoice();
-
-let humanSelection3 = getHumanChoice();
-let computerSelection3 = getComputerChoice();
-
-let humanSelection4 = getHumanChoice();
-let computerSelection4 = getComputerChoice();
-
-let humanSelection5 = getHumanChoice();
-let computerSelection5 = getComputerChoice();
-
 // Set up the game
 function playGame() {
     // initialize scores
@@ -102,14 +85,13 @@ function playGame() {
             alert(`You lose... Your score: ${humanScore}, Computer Score: ${computerScore}`);
         }
     }
-    // Starting 5 rounds
-    playRound(humanSelection1, computerSelection1);
-    playRound(humanSelection2, computerSelection2);
-    playRound(humanSelection3, computerSelection3);
-    playRound(humanSelection4, computerSelection4);
-    playRound(humanSelection5, computerSelection5);
 }
 
 
 // Set up the game
 playGame();
+
+
+const rockButton = document.querySelector("#rock");
+const paperButton = document.querySelector("#paper");
+const scissorsButton = document.querySelector("#scissors");
