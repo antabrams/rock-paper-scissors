@@ -4,11 +4,51 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Rock Paper Scissors</title>
+    <style>
+        body {
+            height: 100vh;
+            margin: 0;
+            padding: 0;
+            width: 100vw;
+        }
+
+
+    </style>
 </head>
 <body>
-    <button id="rock">Rock</button>
-    <button id="paper">Paper</button>
-    <button id="scissors">Scissors</button>
+    <div class="container">
+
+        <div class="score-container">
+            <div class="human-score-container">
+                <h1>Your score:</h1>
+                <h1 id="human-score"></h2>
+            </div>
+
+            <div class="computer-score-container">
+                <h1>Computer score:</h1>
+                <h1 id="computer-score"></h2>
+            </div>
+        </div>
+        <div class="button-container">
+            <button id="rock">Rock</button>
+            <button id="paper">Paper</button>
+            <button id="scissors">Scissors</button>
+        </div>
+    
+        <div class="results-container">
+            <div class="human-choice-container">
+                <h2>You chose: </h2>
+                <h3 class="human-choice"><strong></strong></h3>
+            </div>
+    
+            <div class="computer-choice-container">
+                <h2>Computer choose: </h2>
+                <h3 class="computer-choice"><strong></strong></h3>
+            </div>
+        </div>
+
+
+    </div>
     <script src="script.js"></script>
 </body>
 </html>

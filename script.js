@@ -1,4 +1,4 @@
-//
+
 
 // Get references to buttons
 const rockButton = document.querySelector("#rock");
