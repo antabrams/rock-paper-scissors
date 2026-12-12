@@ -1,5 +1,12 @@
+// Get references to buttons
+const rockButton = document.querySelector("#rock");
+const paperButton = document.querySelector("#paper");
+const scissorButton = document.querySelector("#scissors");
+
 // Initialize game values
 let choices = 3;
+let totalHumanScore = 0;
+let totalComputerScore = 0;
 
 function getComputerChoice() {
     let computerChoice = Math.floor(Math.random() * choices);
@@ -14,36 +21,23 @@ function getComputerChoice() {
     }
 }
 
-function getHumanChoice() {
-    // Get the choice from the player
-    let humanChoice = prompt("Please enter your choice, you must enter 'rock', 'paper', or 'scissors'");
 
-    // Convert into a value the conditional can use
-    let firstLetter = humanChoice[0].toUpperCase();
-    let newHumanChoice = humanChoice.replace(humanChoice[0], firstLetter);
 
-    // Check if the human entered rock, paper, scissors
-    if (newHumanChoice === "Rock") {
-        return "Rock";
-    }
-    if (newHumanChoice === "Paper") {
-        return "Paper";
-    }
-    if (newHumanChoice === "Scissors") {
-        return "Scissors";
-    }
-}
+// Get human choice
+let humanSelection = "" 
 
-// Set up the game
-function playGame() {
-    // initialize scores
-    let humanScore = 0;
-    let computerScore = 0;
+// Plays the game every time one of the buttons are pressed
+rockButton.addEventListener("click", (e) => {
+  let computerSelection = getComputerChoice();
+  humanSelection = e.target.textContent;
+  playRound(humanSelection, computerSelection)
+})
 
-    // Plays a round
-    function playRound(humanChoice, computerChoice) {
-        // Check if user entered rock
-        if (humanChoice === "Rock" && computerChoice === "Rock") {
+function playRound(humanChoice, computerChoice) {
+  let humanScore = 0;
+  let computerScore = 0;
+
+          if (humanChoice === "Rock" && computerChoice === "Rock") {
             console.log("its a tie");
         }
         if (humanChoice === "Rock" && computerChoice === "Paper") {
@@ -54,7 +48,6 @@ function playGame() {
             console.log("You win, rock beats scissors");
             humanScore++;
         }
-        // Check if user entered paper
         if (humanChoice === "Paper" && computerChoice === "Rock") {
             console.log("You win, paper beats rock");
             humanChoice++;
@@ -66,7 +59,6 @@ function playGame() {
             console.log('You lose, scissors beats paper');
             computerScore++;
         }
-        // Check if user entered scissors
         if (humanChoice === "Scissors" && computerChoice === "Rock") {
             console.log("You lose, rock beats scissors");
             computerChoice++;
@@ -81,17 +73,12 @@ function playGame() {
 
         if (humanScore > computerScore) {
             alert(`You win! Your score: ${humanScore}, Computer score: ${computerScore}`);
-        } else {
-            alert(`You lose... Your score: ${humanScore}, Computer Score: ${computerScore}`);
+          totalHumanScore += humanScore
+        } else if (humanScore === computerScore) {
+          alert(`Its a tie! Your score: ${humanScore}, Computer Score: ${computerScore}`)
         }
-    }
+        else {
+            alert(`You lose... Your score: ${humanScore}, Computer Score: ${computerScore}`);
+          totalComputerScore += computerScore
+        }
 }
-
-
-// Set up the game
-playGame();
-
-
-const rockButton = document.querySelector("#rock");
-const paperButton = document.querySelector("#paper");
-const scissorsButton = document.querySelector("#scissors");
