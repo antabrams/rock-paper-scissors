@@ -5,11 +5,70 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Rock Paper Scissors</title>
     <style>
+        @import url('https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+        * {
+            font-family: 'Lato', Courier, monospace;
+        }
         body {
             height: 100vh;
             margin: 0;
             padding: 0;
             width: 100vw;
+            overflow: hidden;
+        }
+
+        .container{
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            height: inherit;
+        }
+
+        .score-container {
+            display: flex;
+            width: 100%;
+            justify-content: space-around;
+        }
+
+        .button-container {
+            /* margin-top: 10rem; */
+            flex: 1;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        button {
+            padding: 50px;
+            border-radius: 1000px;
+            font-size: 40px;
+            background-color: lightblue;
+            
+        }
+
+
+        .results-container {
+            /* margin-top: 27rem; */
+            width: 100%;
+            display: flex;
+            margin-bottom: 6rem;
+            justify-content: space-around;
+
+        }
+
+        .display-winner {
+            height: 20%;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 50px;
+        }
+
+        .winner-text {
+            display: flex;
         }
 
 
@@ -30,9 +89,11 @@
             </div>
         </div>
         <div class="button-container">
-            <button id="rock">Rock</button>
-            <button id="paper">Paper</button>
-            <button id="scissors">Scissors</button>
+            <div class="buttons">
+                <button id="rock">Rock</button>
+                <button id="paper">Paper</button>
+                <button id="scissors">Scissors</button>
+            </div>
         </div>
     
         <div class="results-container">
@@ -45,6 +106,11 @@
                 <h2>Computer choose: </h2>
                 <h3 class="computer-choice"><strong></strong></h3>
             </div>
+        </div>
+
+        <div class="display-winner">
+                <h1>The winner is: </h1>
+                <h1 class="winner"></h1>
         </div>
 
 
