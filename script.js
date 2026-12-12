@@ -4,7 +4,8 @@
 const rockButton = document.querySelector("#rock");
 const paperButton = document.querySelector("#paper");
 const scissorButton = document.querySelector("#scissors");
-
+const displayHumanChoice = document.querySelector('.human-choice');
+const displayComputerChoice = document.querySelector('.computer-choice');
 // Initialize game values
 let choices = 3;
 let totalHumanScore = 0;
@@ -47,6 +48,15 @@ paperButton.addEventListener("click", (e) => {
     document.querySelector("#computer-score").textContent = totalComputerScore;
     document.querySelector(".human-choice").textContent = humanSelection;
     document.querySelector(".computer-choice").textContent = computerSelection;
+    if (totalHumanScore === 5) {
+        document.querySelector('.winner').textContent = '🎉YOU!🎉';
+    }
+    if (totalComputerScore === 5) {
+        document.querySelector('.winner').textContent = '🎉COMPUTER!🎉';
+    }
+    if (totalHumanScore === 5 && totalComputerScore === 5) {
+        document.querySelector('.winner').textContent = 'Nobody... its  a tie';
+    }
 })
 
 scissorButton.addEventListener("click", (e) => {
@@ -98,13 +108,13 @@ function playRound(humanChoice, computerChoice) {
         }
 
         if (humanScore > computerScore) {
-            alert(`You win! Your score: ${humanScore}, Computer score: ${computerScore}`);
+            document.querySelector('.round-winner').textContent = 'You win this round!'
           totalHumanScore += humanScore
         } else if (humanScore === computerScore) {
-          alert(`Its a tie! Your score: ${humanScore}, Computer Score: ${computerScore}`)
+          document.querySelector('.round-winner').textContent = 'Its a tie this round!'
         }
         else {
-            alert(`You lose... Your score: ${humanScore}, Computer Score: ${computerScore}`);
+            document.querySelector('.round-winner').textContent = 'You lose this round..'
           totalComputerScore += computerScore
         }
 }
