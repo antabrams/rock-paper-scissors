@@ -33,19 +33,30 @@ rockButton.addEventListener("click", (e) => {
   let computerSelection = getComputerChoice();
   humanSelection = e.target.textContent;
   playRound(humanSelection, computerSelection);
+  document.querySelector("#human-score").textContent = totalHumanScore;
+  document.querySelector("#computer-score").textContent = totalComputerScore;
+  document.querySelector(".human-choice").textContent = humanSelection;
+  document.querySelector(".computer-choice").textContent = computerSelection;
 })
 
 paperButton.addEventListener("click", (e) => {
     let computerSelection = getComputerChoice();
     humanSelection = e.target.textContent;
     playRound(humanSelection, computerSelection);
+    document.querySelector("#human-score").textContent = totalHumanScore;
+    document.querySelector("#computer-score").textContent = totalComputerScore;
+    document.querySelector(".human-choice").textContent = humanSelection;
+    document.querySelector(".computer-choice").textContent = computerSelection;
 })
 
 scissorButton.addEventListener("click", (e) => {
     let computerSelection = getComputerChoice()
     humanSelection = e.target.textContent;
     playRound(humanSelection, computerSelection);
-    console.log(computerSelection);
+    document.querySelector("#human-score").textContent = totalHumanScore;
+    document.querySelector("#computer-score").textContent = totalComputerScore;
+    document.querySelector(".human-choice").textContent = humanSelection;
+    document.querySelector(".computer-choice").textContent = computerSelection;
 })
 
 function playRound(humanChoice, computerChoice) {
