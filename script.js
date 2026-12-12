@@ -30,14 +30,27 @@ let humanSelection = ""
 rockButton.addEventListener("click", (e) => {
   let computerSelection = getComputerChoice();
   humanSelection = e.target.textContent;
-  playRound(humanSelection, computerSelection)
+  playRound(humanSelection, computerSelection);
+})
+
+paperButton.addEventListener("click", (e) => {
+    let computerSelection = getComputerChoice();
+    humanSelection = e.target.textContent;
+    playRound(humanSelection, computerSelection);
+})
+
+scissorButton.addEventListener("click", (e) => {
+    let computerSelection = getComputerChoice()
+    humanSelection = e.target.textContent;
+    playRound(humanSelection, computerSelection);
+    console.log(computerSelection);
 })
 
 function playRound(humanChoice, computerChoice) {
   let humanScore = 0;
   let computerScore = 0;
 
-          if (humanChoice === "Rock" && computerChoice === "Rock") {
+        if (humanChoice === "Rock" && computerChoice === "Rock") {
             console.log("its a tie");
         }
         if (humanChoice === "Rock" && computerChoice === "Paper") {
@@ -50,7 +63,7 @@ function playRound(humanChoice, computerChoice) {
         }
         if (humanChoice === "Paper" && computerChoice === "Rock") {
             console.log("You win, paper beats rock");
-            humanChoice++;
+            humanScore++;
         }
         if (humanChoice === "Paper" && computerChoice === "Paper") {
             console.log("Its a tie");
@@ -61,11 +74,11 @@ function playRound(humanChoice, computerChoice) {
         }
         if (humanChoice === "Scissors" && computerChoice === "Rock") {
             console.log("You lose, rock beats scissors");
-            computerChoice++;
+            computerScore++;
         }
         if (humanChoice === "Scissors" && computerChoice === "Paper") {
             console.log("You win, scissors beats paper");
-            humanChoice++;
+            humanScore++;
         }
         if (humanChoice === "Scissors" && computerChoice === "Scissors") {
             console.log("Its a tie");
