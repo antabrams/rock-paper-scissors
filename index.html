@@ -99,8 +99,19 @@
 
         .overall-winner {
             display: flex;
-            gap: 20px;
+            gap: 60px;
 
+        }
+
+        .overall-winner button {
+            padding: 10px;
+            font-size: large;
+            width: 150px;
+        }
+
+        .overall-winner-texts {
+            display: flex;
+            gap: 20px;
         }
 
     </style>
@@ -144,8 +155,11 @@
                 <h2 class="round-winner"></h2>
             </div>
             <div class="overall-winner">
-                <h1>The winner is: </h1>
-                <h1 class="winner"></h1>
+                <div class="overall-winner-texts">
+                    <h1>The winner is: </h1>
+                    <h1 class="winner"></h1>
+                </div>
+                <button id="play-again">Play Again</button>
             </div>
         </div>
 
